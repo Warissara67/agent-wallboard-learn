@@ -1,26 +1,21 @@
-// 📦 Import modules
 const express = require("express");
 const cors = require("cors");
 const app = express();
 const PORT = 3001;
 
-// 🌐 Enable CORS + JSON parsing
 app.use(cors());
 app.use(express.json());
 
-// 📊 Agent Mock Data
 const agents = [
   { code: "A001", name: "Ciel", status: "Available" },
   { code: "A002", name: "Jane Smith", status: "Active" },
   { code: "A003", name: "Mike Chan", status: "Not Ready" },
 ];
 
-// 🏠 Root Route
 app.get("/", (req, res) => {
   res.send("Hello Agent Wallboard!");
 });
 
-// 🩺 Health Check
 app.get("/health", (req, res) => {
   res.json({
     status: "OK",
@@ -38,7 +33,6 @@ app.get("/api/agents/health", (req, res) => {
 });
 
 
-// 📋 Get all agents
 app.get("/api/agents", (req, res) => {
   res.json({
     success: true,
@@ -48,7 +42,7 @@ app.get("/api/agents", (req, res) => {
   });
 });
 
-// 🔢 Get agent count only
+
 app.get("/api/agents/count", (req, res) => {
   res.json({
     success: true,
@@ -58,7 +52,6 @@ app.get("/api/agents/count", (req, res) => {
 });
 
 
-// 🔄 Change agent status
 app.patch("/api/agents/:code/status", (req, res) => {
   const agentCode = req.params.code;
   const newStatus = req.body.status;
@@ -89,7 +82,6 @@ app.patch("/api/agents/:code/status", (req, res) => {
   res.json({ success: true, oldStatus, newStatus });
 });
 
-// 📊 Dashboard Statistics
 app.get("/api/dashboard/stats", (req, res) => {
   const total = agents.length;
   const breakdown = (status) =>
@@ -118,7 +110,6 @@ app.get("/api/dashboard/stats", (req, res) => {
   });
 });
 
-// 🔐 Agent Login
 app.post("/api/agents/:code/login", (req, res) => {
   const agentCode = req.params.code;
   const { name } = req.body;
@@ -140,7 +131,7 @@ app.post("/api/agents/:code/login", (req, res) => {
   res.json({ success: true, agent });
 });
 
-// 🔓 Agent Logout
+
 app.post("/api/agents/:code/logout", (req, res) => {
   const agentCode = req.params.code;
   const agent = agents.find((a) => a.code === agentCode);
@@ -155,7 +146,7 @@ app.post("/api/agents/:code/logout", (req, res) => {
   res.json({ success: true, message: "Agent logged out", agent });
 });
 
-// 🚀 Start Server
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
